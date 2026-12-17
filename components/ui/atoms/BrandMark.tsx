@@ -9,8 +9,8 @@ export function BrandMark({ className = 'cf-brand-mark' }: BrandMarkProps) {
       src="/zazu-logo.jpg"
       alt=""
       aria-hidden="true"
-      width={28}
-      height={28}
+      width={30}
+      height={30}
       className={className}
     />
   );
