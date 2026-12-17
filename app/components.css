@@ -87,7 +87,8 @@
   width: var(--brand-mark-size);
   height: var(--brand-mark-size);
   flex-shrink: 0;
-  color: var(--accent-primary);
+  object-fit: cover;
+  border-radius: 0.375rem;
 }
 
 .cf-brand-name {
