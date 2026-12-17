@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Course {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String    @unique @map("nombre")
+  totalHours Int       @map("duracion_horas_total")
+  users      User[]
+  subjects   Subject[]
+
+  @@map("cursos")
+}
+
+model User {
+  id                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                 String                @unique @map("nombre")
+  passwordHash         String                @map("password_hash")
+  courseId             String                @map("curso_id") @db.Uuid
+  course               Course                @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  absences             Absence[]
+  convalidatedSubjects ConvalidatedSubject[]
+  subjectIndices       SubjectIndex[]
+  jwtTokens            JwtToken[]
+  createdAt            DateTime              @default(now()) @map("created_at")
+  updatedAt            DateTime              @updatedAt @map("updated_at")
+
+  @@index([courseId])
+  @@map("usuarios")
+}
+
+model Subject {
+  id                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                 String                @map("nombre")
+  hours                Int                   @map("horas")
+  courseId             String                @map("curso_id") @db.Uuid
+  course               Course                @relation(fields: [courseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  absences             Absence[]
+  convalidatedSubjects ConvalidatedSubject[]
+  subjectIndices       SubjectIndex[]
+
+  @@unique([courseId, name])
+  @@index([courseId])
+  @@map("asignaturas")
+}
+
+model Absence {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  subjectId   String   @map("subject_id") @db.Uuid
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  hoursMissed Int      @map("horas_faltadas")
+  justified   Boolean  @default(false) @map("justificada")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([subjectId, userId])
+  @@map("faltas")
+}
+
+model JwtToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  token     String    @unique
+  createdAt DateTime  @default(now()) @map("created_at")
+  revokedAt DateTime? @map("revoked_at")
+
+  @@index([userId])
+  @@map("jwt")
+}
+
+model ConvalidatedSubject {
+  userId    String  @map("user_id") @db.Uuid
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  subjectId String  @map("subject_id") @db.Uuid
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([userId, subjectId])
+  @@index([userId])
+  @@index([subjectId])
+  @@map("convalidate_subjects")
+}
+
+model SubjectIndex {
+  userId    String  @map("user_id") @db.Uuid
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  subjectId String  @map("subject_id") @db.Uuid
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  index     Decimal @map("index") @db.Decimal(10, 1)
+
+  @@id([userId, subjectId])
+  @@unique([userId, index])
+  @@index([userId])
+  @@index([subjectId])
+  @@map("subject_indices")
+}
+
+model Rank {
+  id                   String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                 String  @unique @map("nombre")
+  minAbsencePercentage Decimal @unique @map("porcentaje_ausencia") @db.Decimal(5, 2)
+
+  @@map("rangos")
+}
+
