@@ -6,19 +6,19 @@ Construida con **Next.js 16**, **React 19**, **Prisma 7 / PostgreSQL** y empaque
 
 ## Asignaturas y horas
 
-| Asignatura | h/semana |
-|---|---|
-| Regiduría | 4 |
-| Medios técnicos | 6 |
-| Cine | 4 |
-| Tele | 5 |
-| Montaje | 5 |
-| Proyecto | 1 |
+El curso tiene un total de **1000 horas**, distribuidas entre las siguientes asignaturas:
 
-La app trabaja con horas **totales** por asignatura (el límite de faltas es el 15 %). Las horas semanales se convierten en totales con el calendario lectivo real:
-`horas totales = horas semanales × días lectivos / 5`.
+| Asignatura | Horas totales |
+|---|---:|
+| Regiduría | 133 |
+| Medios técnicos | 200 |
+| Cine | 133 |
+| Tele | 166 |
+| Montaje | 166 |
+| Proyecto | 35 |
+| Inglés | 67 |
+| IPE | 100 |
+| **TOTAL** | **1000** |
 
-- Asignaturas y horas semanales: [`prisma/seed-data.ts`](prisma/seed-data.ts)
-- Calendario (inicio, fin, festivos, vacaciones): [`prisma/school-calendar.ts`](prisma/school-calendar.ts)
-
+La aplicación calcula el límite de faltas injustificadas como el 15 % de las horas totales de cada asignatura.
 
