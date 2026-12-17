@@ -35,6 +35,6 @@ describe('seed-data', () => {
       Inglés: 67,
       IPE: 100,
     });
-    expect(COURSE_TOTAL_HOURS).toBe(890);
+    expect(COURSE_TOTAL_HOURS).toBe(1000);
   });
 });
