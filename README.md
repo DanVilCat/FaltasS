@@ -1,6 +1,6 @@
 # Faltas
 
-Calculadora de faltas de asistencia por asignatura y adaptada a **1º del ciclo superior de Realización de Proyectos de Audiovisuales y Espectáculos** (IES de Sant Joan d'Alacant, curso 2026-2027).
+Calculadora de faltas de asistencia por asignatura y adaptada a **1º del ciclo superior de Realización de Proyectos de Audiovisuales y Espectáculos**.
 
 Construida con **Next.js 16**, **React 19**, **Prisma 7 / PostgreSQL** y empaquetado móvil con **Tauri v2**.
 
