@@ -6,14 +6,12 @@ import { INITIAL_COURSES, INITIAL_SUBJECTS } from './seed-data';
 loadEnvConfig(process.cwd());
 
 const INITIAL_RANKS = [
-  { name: 'Asistente Ejemplar', minAbsencePercentage: '0.00' },
-  { name: 'Faltón Principiante', minAbsencePercentage: '2.00' },
-  { name: 'Escapista Ocasional', minAbsencePercentage: '5.00' },
-  { name: 'Veterano del Pasillo', minAbsencePercentage: '10.00' },
-  { name: 'Maestro del Límite', minAbsencePercentage: '15.00' },
-  { name: 'Fantasma del Aula', minAbsencePercentage: '25.00' },
-  { name: 'Leyenda de las Faltas', minAbsencePercentage: '40.00' },
-  { name: 'Entidad Mitológica', minAbsencePercentage: '60.00' },
+  { name: 'Friki', minAbsencePercentage: '0.00' },
+  { name: 'Nini junior', minAbsencePercentage: '2.00' },
+  { name: 'Nini', minAbsencePercentage: '5.00' },
+  { name: 'Desempleado', minAbsencePercentage: '10.00' },
+  { name: 'Unemployed Final Boss', minAbsencePercentage: '12.00' },
+  { name: 'Estás gg bro, next', minAbsencePercentage: '15.00' },
 ] as const;
 
 async function main(): Promise<void> {
@@ -51,10 +49,10 @@ async function main(): Promise<void> {
       }
     }
 
-    for (const rank of INITIAL_RANKS) {
+      for (const rank of INITIAL_RANKS) {
       await prisma.rank.upsert({
-        where: { name: rank.name },
-        update: { minAbsencePercentage: rank.minAbsencePercentage },
+        where: { minAbsencePercentage: rank.minAbsencePercentage },
+        update: { name: rank.name },
         create: {
           name: rank.name,
           minAbsencePercentage: rank.minAbsencePercentage,
