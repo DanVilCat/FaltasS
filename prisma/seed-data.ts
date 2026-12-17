@@ -22,6 +22,8 @@ export const WEEKLY_SUBJECTS = [
   { name: 'Tele', weeklyHours: 5 },
   { name: 'Montaje', weeklyHours: 5 },
   { name: 'Proyecto', weeklyHours: 1 },
+  { name: 'IPE', weeklyHours: 3 },
+  { name: 'Inglés', weeklyHours: 2 }
 ] as const;
 
 export const INITIAL_SUBJECTS = WEEKLY_SUBJECTS.map((subject) => ({

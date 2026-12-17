@@ -26,12 +26,14 @@ describe('seed-data', () => {
 
   it('valores esperados con el calendario 2026-2027', () => {
     expect(Object.fromEntries(INITIAL_SUBJECTS.map((s) => [s.name, s.hours]))).toEqual({
-      Regiduría: 142,
-      'Medios técnicos': 214,
-      Cine: 142,
-      Tele: 178,
-      Montaje: 178,
-      Proyecto: 36,
+      Regiduría: 133,
+      'Medios técnicos': 200,
+      Cine: 133,
+      Tele: 166,
+      Montaje: 166,
+      Proyecto: 35,
+      Inglés: 67,
+      IPE: 100,
     });
     expect(COURSE_TOTAL_HOURS).toBe(890);
   });
